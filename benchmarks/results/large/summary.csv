@@ -1,0 +1,31 @@
+query_id,type,avg_ms,median_ms,min_ms,max_ms,scan_nodes
+R01,READ,2.282,1.764,1.523,3.560,Bitmap Heap Scan on places | Bitmap Index Scan on idx_places_lat_lng
+R02,READ,0.207,0.055,0.052,0.513,Index Scan using places_pkey on places | Index Scan using idx_opening_hours_place_weekday on opening_hours
+R03,READ,32.546,32.458,31.239,33.940,Bitmap Heap Scan on places | Bitmap Index Scan on idx_places_city_category
+R04,READ,23.538,22.216,17.659,30.740,Bitmap Heap Scan on places | Bitmap Index Scan on idx_places_city_category | Index Scan using idx_opening_hours_place_weekday on opening_hours
+R05,READ,2.540,0.282,0.243,7.095,Index Scan using uq_place_reviews_user_place on place_reviews | Index Scan using users_pkey on users
+R06,READ,0.243,0.054,0.046,0.629,Index Scan using saved_places_pkey on saved_places | Index Scan using places_pkey on places
+R07,READ,116.926,114.961,114.298,121.520,Seq Scan on traffic_readings | Seq Scan on road_segments
+R08,READ,2.031,1.764,1.754,2.575,Index Scan using idx_traffic_congestion_recorded on traffic_readings | Seq Scan on road_segments
+R09,READ,0.364,0.222,0.220,0.649,Bitmap Heap Scan on traffic_readings | Bitmap Index Scan on uq_traffic_segment_recorded
+R10,READ,1.861,1.858,1.825,1.899,Index Scan using idx_incidents_reported_at on incident_reports | Seq Scan on road_segments
+R11,READ,473.103,469.093,467.901,482.315,Index Scan using idx_nav_started_at on navigation_sessions
+R12,READ,31.377,31.042,31.034,32.055,Index Scan using idx_nav_started_at on navigation_sessions | Bitmap Heap Scan on places | Bitmap Index Scan on idx_places_city_category
+R13,READ,127.193,127.661,125.594,128.325,Index Scan using places_pkey on places | Index Only Scan using idx_nav_origin_place_id on navigation_sessions
+R14,READ,62.704,62.804,61.784,63.525,Seq Scan on users | Index Scan using idx_reviews_created_at_desc on place_reviews
+R15,READ,1040.341,930.808,919.229,1270.986,Index Scan using places_pkey on places | Index Scan using uq_place_reviews_user_place on place_reviews
+R16,READ,83.799,83.317,81.643,86.437,Index Scan using idx_nav_started_at on navigation_sessions | Index Scan using idx_places_closed on places
+R17,READ,5629.495,5614.758,5610.861,5662.867,Index Scan using idx_nav_dest_place_id on navigation_sessions
+R18,READ,183.783,185.529,179.141,186.680,Seq Scan on navigation_sessions
+R19,READ,5998.798,5978.463,5722.287,6295.644,Index Scan using idx_nav_dest_place_id on navigation_sessions | Seq Scan on place_categories | Bitmap Heap Scan on places | Bitmap Index Scan on idx_places_city_category
+R20,READ,32.663,32.412,32.008,33.569,Index Only Scan using idx_nav_started_at on navigation_sessions
+R21,READ,353.022,347.222,323.661,388.182,Seq Scan on opening_hours | Seq Scan on places | Seq Scan on place_categories
+R22,READ,5.082,4.966,4.825,5.456,Index Scan using idx_reviews_created_at_desc on place_reviews
+R23,READ,0.109,0.025,0.024,0.278,Index Scan using places_plus_code_key on places
+R24,READ,48.371,49.111,45.383,50.620,Seq Scan on places | Bitmap Heap Scan on places | Bitmap Index Scan on idx_places_city_category
+R25,READ,346.815,345.736,340.846,353.862,Seq Scan on traffic_readings | Seq Scan on road_segments
+W01,WRITE,1.032,0.721,0.696,1.680,(no scan)
+W02,WRITE,0.847,0.560,0.557,1.423,(no scan)
+W03,WRITE,0.861,0.620,0.570,1.394,(no scan)
+W04,WRITE,1498.451,1386.810,1301.710,1806.833,Index Scan using uq_place_reviews_user_place on place_reviews | Index Scan using places_pkey on places
+W05,WRITE,317.885,251.300,241.308,461.047,Seq Scan on incident_reports
