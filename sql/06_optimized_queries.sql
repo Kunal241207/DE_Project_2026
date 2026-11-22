@@ -52,11 +52,17 @@ WHERE s.user_id = 1005
 ORDER BY s.list_name, s.saved_at DESC;
 
 -- @R07
-SELECT DISTINCT ON (t.segment_id) t.segment_id, s.road_name, t.recorded_at, t.avg_speed_kmph, t.congestion_level
-FROM traffic_readings t
-JOIN road_segments s ON s.segment_id = t.segment_id
+SELECT s.segment_id, s.road_name, t.recorded_at, t.avg_speed_kmph, t.congestion_level
+FROM road_segments s
+CROSS JOIN LATERAL (
+    SELECT recorded_at, avg_speed_kmph, congestion_level
+    FROM traffic_readings t
+    WHERE t.segment_id = s.segment_id
+    ORDER BY recorded_at DESC
+    LIMIT 1
+) t
 WHERE s.city_id = 1 AND s.road_name LIKE 'Outer Ring Road%'
-ORDER BY t.segment_id, t.recorded_at DESC;
+ORDER BY s.segment_id, t.recorded_at DESC;
 
 -- @R08
 SELECT s.segment_id, s.road_name, t.recorded_at, t.avg_speed_kmph, t.congestion_level
@@ -155,18 +161,13 @@ ORDER BY cancelled_pct DESC;
 
 -- @R19
 SELECT p.place_id, p.name,
-       coalesce(agg.nav_count, 0) AS navigations,
-       agg.last_nav               AS last_navigation_at
+       count(n.session_id) AS navigations,
+       max(n.started_at)   AS last_navigation_at
 FROM places p
 JOIN place_categories c ON c.category_id = p.category_id AND c.category_name = 'Hospital'
-LEFT JOIN (
-    SELECT dest_place_id,
-           count(*)        AS nav_count,
-           max(started_at) AS last_nav
-    FROM navigation_sessions
-    GROUP BY dest_place_id
-) agg ON agg.dest_place_id = p.place_id
+LEFT JOIN navigation_sessions n ON n.dest_place_id = p.place_id
 WHERE p.city_id = 1
+GROUP BY p.place_id, p.name
 ORDER BY navigations DESC;
 
 -- @R20
